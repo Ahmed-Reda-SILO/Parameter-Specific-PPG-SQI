@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./ppg-sqi.png">
-  <img src="./ppg-sqi.gif" width="100%" alt="One window, two quality scores. The same red and infrared PPG signals contribute to separate quality scores for heart rate and oxygen saturation. The waveforms are illustrative.">
+  <img src="./ppg-sqi.gif" width="100%" alt="A regular infrared pulse and a distorted red trace illustrate how one PPG window can receive a higher quality score for heart rate than for oxygen saturation.">
 </picture>
 
 # Parameter-Specific Signal Quality Index Optimization for Wearable PPG Sensing
@@ -14,17 +14,17 @@ King Fahd University of Petroleum and Minerals · Dhahran, Saudi Arabia
 
 A wearable sensor can pick up a regular pulse even when its red and infrared signals disagree. **Should it keep the heart rate reading and flag the oxygen saturation reading?**
 
-The project explores this question by assigning two signal quality index (SQI) scores to each photoplethysmography (PPG) window. Each score ranks windows for one measurement. The underlying heart rate and oxygen saturation estimates stay unchanged.
+Each window of photoplethysmography (PPG) data receives two quality scores. Separate signal quality indices (SQIs) rank windows for heart rate and oxygen saturation. The underlying heart rate and oxygen saturation estimates stay unchanged.
 
 <details>
-<summary><strong>How to read the diagram</strong></summary>
+<summary><strong>What changes when one channel gets noisy?</strong></summary>
 
-The moving line tracks the same instant in both optical signals. The two paths show how the same window can be assessed for different purposes.
+In this example, the infrared trace keeps a regular rhythm while part of the red trace is distorted. The two quality scores respond differently.
 
 - **The heart rate (HR) score** uses the regularity of the pulse as a key quality cue.
 - **The oxygen saturation (SpO₂) score** gives more weight to how closely the red and infrared waveforms track each other.
 
-The traces are illustrative. A low score alone does not establish that a reading is inaccurate.
+The waveforms and gauges are illustrative. They show why a window may rank higher for one measurement than the other. A low score alone does not establish that a reading is inaccurate.
 
 </details>
 
