@@ -1,14 +1,13 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./ppg-sqi.png">
-  <img src="./ppg-sqi.gif" width="100%" alt="A regular infrared pulse and a distorted red trace illustrate how one PPG window can receive a higher quality score for heart rate than for oxygen saturation.">
-</picture>
+![A regular infrared pulse and a distorted red trace illustrate how one PPG window can receive a higher quality score for heart rate than for oxygen saturation.](./ppg-sqi.gif)
+
+[Watch the 12-second animation](https://raw.githubusercontent.com/Ahmed-Reda-SILO/Parameter-Specific-PPG-SQI/main/ppg-sqi.gif) · [View the static diagram](./ppg-sqi.png)
 
 # Parameter-Specific Signal Quality Index Optimization for Wearable PPG Sensing
 
 **Ahmed Reda Mohamed** · **Ali Hussein Muqaibel** · **Muneer A. Al-Absi**  
 King Fahd University of Petroleum and Minerals · Dhahran, Saudi Arabia
 
-[Research inquiries](mailto:ahmed.mohamed@kfupm.edu.sa?subject=Wearable%20PPG%20research%20inquiry) · [Access information](#research-access) · [Static diagram](./ppg-sqi.png)
+[Research inquiries](mailto:ahmed.mohamed@kfupm.edu.sa?subject=Wearable%20PPG%20research%20inquiry) · [Access information](#research-access)
 
 ## Why two quality scores?
 
