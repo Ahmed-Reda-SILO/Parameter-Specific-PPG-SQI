@@ -22,7 +22,6 @@ The study used photoplethysmography (PPG) recorded from both index fingers. Each
 
 A shared ranking would omit the same window for both measurements. Separate rankings can preserve a useful HR reading when the corresponding SpO₂ reading ranks poorly, or vice versa.
 
-The animations use illustrative signals and scores. A low score alone does not establish that a reading is inaccurate.
 
 </details>
 
