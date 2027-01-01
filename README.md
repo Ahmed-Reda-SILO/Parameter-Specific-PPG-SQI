@@ -7,25 +7,50 @@
 **Ahmed Reda Mohamed** · **Ali Hussein Muqaibel** · **Muneer A. Al-Absi**  
 King Fahd University of Petroleum and Minerals · Dhahran, Saudi Arabia
 
-[Research inquiries](mailto:ahmed.mohamed@kfupm.edu.sa?subject=Wearable%20PPG%20research%20inquiry) · [Access information](#research-access)
+[Study findings](#what-the-study-found) · [Potential applications](#potential-applications) · [Research access](#research-access)
 
-## Why two quality scores?
+## Why assess signal quality separately?
 
-A wearable sensor can pick up a regular pulse even when its red and infrared signals disagree. **Should it keep the heart rate reading and flag the oxygen saturation reading?**
+A wearable can detect a regular pulse even when its red and infrared signals disagree. **Should it keep the heart rate reading and flag the oxygen saturation reading?**
 
-Each window of photoplethysmography (PPG) data receives two quality scores. Separate signal quality indices (SQIs) rank windows for heart rate and oxygen saturation. The underlying heart rate and oxygen saturation estimates stay unchanged.
+The study used photoplethysmography (PPG) recorded from both index fingers. Each recording window receives a separate signal quality index (SQI) for heart rate (HR) and oxygen saturation (SpO₂). The scores determine which readings to retain. The underlying estimates stay unchanged.
 
 <details>
-<summary><strong>What changes when one channel gets noisy?</strong></summary>
+<summary><strong>See how 90% coverage can lead to different selections</strong></summary>
 
-In this example, the infrared trace keeps a regular rhythm while part of the red trace is distorted. The two quality scores respond differently.
+![Illustrative example with ten windows. HR retains all except H. SpO₂ retains all except D. Both retain nine windows.](./window-selection.gif)
 
-- **The heart rate (HR) score** uses the regularity of the pulse as a key quality cue.
-- **The oxygen saturation (SpO₂) score** gives more weight to how closely the red and infrared waveforms track each other.
+A shared ranking would omit the same window for both measurements. Separate rankings can preserve a useful HR reading when the corresponding SpO₂ reading ranks poorly, or vice versa.
 
-The waveforms and gauges are illustrative. They show why a window may rank higher for one measurement than the other. A low score alone does not establish that a reading is inaccurate.
+The animations use illustrative signals and scores. A low score alone does not establish that a reading is inaccurate.
 
 </details>
+
+## What the study found
+
+**The HR score gave the most weight to pulse regularity. The SpO₂ score gave the most weight to correlation between the red and infrared waveforms.** Using the weights optimized for one measurement to select readings for the other increased error in both directions.
+
+<details>
+<summary><strong>How were the scores evaluated?</strong></summary>
+
+The comparison held the fraction of retained readings constant across models. This lets us ask whether a score selects better readings when every model keeps the same amount of data.
+
+The study included ten participants under stationary and controlled hand-motion conditions. In nested leave-one-participant-out validation, the root-mean-square error decreased relative to equal weighting for both measurements. Only the HR reduction had a 95% confidence interval that excluded zero.
+
+Errors describe agreement with the SP-20 pulse oximeter. The preferred coverage may change with the motion protocol.
+
+</details>
+
+## Potential applications
+
+These examples are design ideas for future evaluation.
+
+| Setting | How separate scores could help |
+| --- | --- |
+| Smart rings and watches | Keep displaying HR while prompting the wearer to repeat an SpO₂ reading. |
+| Remote monitoring | Show which measurement has gaps so a reviewer can interpret each trend separately. |
+| Multi-site PPG | Select the preferred sensing site independently for HR and SpO₂. |
+| Embedded devices | Test whether a smaller set of features can reduce computation while preserving measurement quality. |
 
 ## Research access
 
